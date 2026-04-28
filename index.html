@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <title>Rudder Entry</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/png" href="favicon.png">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <div class="container">
+        <h2>Rudder Entry</h2>
+
+        <div class="form-row">
+            <!-- <select id="infra">
+        <option value="">Select Task / Project</option>
+        <option value="Monitoring - Cloud">Monitoring - Cloud</option>
+        <option value="Infrastructure - Cloud">Infrastructure - Cloud</option>
+        <option value="Shrewd - Cloud">Shrewd - Cloud</option>
+        <option value="Oculys - Cloud">Oculys - Cloud</option>
+        <option value="Treat - Cloud">Treat - Cloud</option>
+        <option value="ITWH - Cloud">ITWH - Cloud</option>
+        <option value="BCARE - Cloud">BCARE - Cloud</option>
+        <option value="Hicom - Cloud">Hicom - Cloud</option>
+        <option value="PremierIT - Cloud">PremierIT - Cloud</option>
+        <option value="MCAP - Cloud">MCAP - Cloud</option>
+        <option value="MyPathway - Cloud">MyPathway - Cloud</option>
+        <option value="Synopsis - Cloud">Synopsis - Cloud</option>
+        <option value="Cayote - Cloud">Cayote - Cloud</option>
+        <option value="Barracuda">Barracuda</option>
+        <option value="XDR Monitoring">XDR Monitoring</option>
+        <option value="Vulnerability Management">Vulnerability Management</option>
+        <option value="Security Audits">Security Audits</option>
+        <option value="Meetings">Meetings</option>
+        <option value="Documentation">Documentation</option>
+        <option value="Knowledge Transfer">Knowledge Transfer</option>
+        <option value="New acquisitions">New acquisitions</option>
+        <option value="Ticket queue checking">Ticket queue checking</option>
+        <option value="Enter/ Approve NetSuite entries">Enter/ Approve NetSuite entries</option>
+      </select> -->
+
+            <div class="custom-select" id="customSelect">
+                <input type="text" id="infraSearch" placeholder="Select Task / Project" autocomplete="off"
+                    oninput="filterInfraOptions()" onclick="openInfraDropdown()" />
+
+                <input type="hidden" id="infra" />
+
+                <div class="select-options" id="selectOptions"></div>
+            </div>
+
+            <input type="text" id="time" placeholder="Time e.g. 1.30" />
+            <input type="number" id="ticket" placeholder="Ticket Number" />
+            <input type="text" id="subject" placeholder="Ticket Subject / Description" />
+
+            <button class="add-btn" onclick="addEntry()">Add</button>
+            <button class="day-btn" onclick="addNewDay()">Add New Day</button>
+            <button class="clear-btn" onclick="clearAll()">Clear All</button>
+        </div>
+
+        <div id="daysContainer"></div>
+    </div>
+
+    <div id="customAlert" class="custom-alert-overlay">
+        <div class="custom-alert-box">
+            <div class="custom-alert-icon">⚠️</div>
+            <h3>Validation Error</h3>
+            <p id="customAlertMessage"></p>
+            <button onclick="closeAlert()">OK</button>
+        </div>
+    </div>
+
+    <div id="customConfirm" class="custom-alert-overlay">
+        <div class="custom-alert-box confirm-box">
+            <div class="custom-alert-icon">❓</div>
+            <h3 id="customConfirmTitle">Confirm Action</h3>
+            <p id="customConfirmMessage"></p>
+
+            <div class="confirm-actions">
+                <button class="confirm-ok-btn" onclick="confirmYes()">OK</button>
+                <button class="confirm-cancel-btn" onclick="confirmNo()">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <footer class="app-footer">
+        <div class="footer-content">
+            &copy;
+            <span id="currentYear"></span>
+            Rudder Entry Tool • Developed by Nirmal Widanage
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
